@@ -283,6 +283,7 @@ body[data-catalog="games"] .hero-photo { background-image: url("./FF.jpg.jpeg");
 .product-card-purchases { white-space: nowrap; }
 .product-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .product-pricing { display: grid; gap: 2px; }
+.product-card-delivery { margin: 8px 0 0; color: var(--muted); font-size: 10px; line-height: 1.4; }
 .product-price { color: var(--green); font-size: 14px; font-weight: 700; }
 .product-original-price { color: var(--muted); font-size: 10px; text-decoration: line-through; }
 .product-actions { display: grid; gap: 7px; }
@@ -576,6 +577,7 @@ body[data-catalog="games"] .hero-photo { background-image: url("./FF.jpg.jpeg");
 .pix-code { width: 100%; padding: 10px; resize: vertical; border: 1px solid var(--line); border-radius: 10px; color: var(--white); background: var(--panel); font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
 .copy-pix-button, .send-order-button { width: 100%; min-height: 42px; padding: 10px; border: 1px solid var(--line-strong); border-radius: 11px; color: var(--green); background: var(--panel-2); font-size: 11px; font-weight: 700; cursor: pointer; transition: transform .2s ease, filter .2s ease, box-shadow .2s ease; }
 .copy-pix-button:hover, .send-order-button:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.send-order-button:disabled { cursor: not-allowed; opacity: .7; }
 .copy-pix-button:active, .send-order-button:active { transform: translateY(0) scale(.99); }
 .send-order-button { color: var(--black); background: linear-gradient(135deg, var(--green), #d8ff86); }
 .send-order-button.click-effect { animation: send-order-click .55s ease-in-out; }
@@ -635,6 +637,7 @@ body[data-catalog="games"] .hero-photo { background-image: url("./FF.jpg.jpeg");
 .product-detail-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
 .product-detail-price s { color: var(--muted); font-size: 14px; }
 .product-detail-price strong { color: var(--green); font-size: 24px; }
+.product-detail-delivery { margin: -5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
 .product-detail-variants { display: grid; gap: 7px; }
 .product-detail-variants[hidden] { display: none; }
 .product-detail-variant-options { min-width: 0; display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
@@ -668,7 +671,7 @@ body[data-catalog="games"] .hero-photo { background-image: url("./FF.jpg.jpeg");
 .product-share-whatsapp[hidden] { display: none; }
 .product-share-url { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--white); background: var(--panel); font: inherit; font-size: 10px; }
 .product-share-url[hidden] { display: none; }
-.product-detail-close { position: absolute; z-index: 1; top: 12px; right: 12px; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; color: var(--white); background: rgba(5, 5, 5, .82); font-size: 25px; line-height: 1; cursor: pointer; }
+.product-detail-close { position: absolute; z-index: 5; top: 12px; right: 12px; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; color: var(--white); background: #0b0f0c; font-size: 25px; line-height: 1; cursor: pointer; }
 
 .product-reviews { display: grid; gap: 15px; padding: 20px; border: 1px solid rgba(186, 252, 74, .2); border-radius: 20px; background: radial-gradient(ellipse at 100% 0, rgba(186, 252, 74, .08), transparent 48%), linear-gradient(145deg, rgba(19, 27, 20, .96), rgba(11, 15, 12, .98)); box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 12px 30px rgba(0,0,0,.18); }
 .product-reviews > h3 { display: flex; align-items: center; gap: 9px; margin: 0; font-family: Manrope, sans-serif; font-size: 16px; letter-spacing: -.025em; }
@@ -709,6 +712,8 @@ body[data-catalog="games"] .hero-photo { background-image: url("./FF.jpg.jpeg");
   .product-detail-backdrop { padding: 12px; }
   .product-detail-dialog { width: min(100%, 420px); max-height: 92vh; grid-template-columns: 1fr; }
   .product-detail-image-wrap { height: min(38vh, 290px); min-height: 0; }
+  .product-detail-close { top: 10px; right: 10px; width: 44px; height: 44px; }
+  .product-detail-discount-badge { top: 14px; right: 64px; }
   .product-detail-thumbnails { right: 8px; bottom: 8px; left: 8px; gap: 5px; }
   .product-detail-thumbnail { flex-basis: 42px; width: 42px; height: 42px; }
   .product-detail-image-count { bottom: 66px; }
@@ -843,4 +848,39 @@ body[data-catalog="games"] .hero-photo { background-image: url("./FF.jpg.jpeg");
   .hero-art .orbit-one,
   .hero-art .orbit-two { animation: none; }
   .product-card { transition-duration: .01ms; }
+}
+
+.cart-item { grid-template-columns: 30px 67px minmax(0, 1fr) auto; }
+.cart-select-item { display: grid; place-items: center; cursor: pointer; }
+.cart-select-item input { width: 16px; height: 16px; margin: 0; accent-color: var(--green); cursor: pointer; }
+.cart-selection-notice { margin: 12px 0; color: #ffcfad; font-size: 11px; text-align: center; }
+.cart-selection-notice[hidden] { display: none; }
+.checkout-button:disabled { cursor: not-allowed; filter: grayscale(.7); opacity: .6; box-shadow: none; }
+.purchase-history-empty { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.purchase-history-empty[hidden] { display: none; }
+.purchase-history-list { display: grid; gap: 10px; }
+.purchase-history-card { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.025); }
+.purchase-history-heading, .purchase-history-total { display: flex; justify-content: space-between; gap: 10px; }
+.purchase-history-heading { align-items: start; color: var(--white); font-size: 10px; }
+.purchase-history-heading span { color: var(--muted); font-size: 9px; text-align: right; }
+.purchase-history-status { margin: 6px 0; color: #ffcfad; font-size: 9px; }
+.purchase-history-status.is-authorized { color: var(--green); }
+.purchase-history-card ul { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.purchase-history-card li { display: flex; justify-content: space-between; gap: 10px; color: var(--white); font-size: 10px; }
+.purchase-history-card li span { flex-shrink: 0; color: var(--muted); }
+.purchase-history-total { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+.purchase-history-total strong { color: var(--green); }
+.history-purchase-pay-button { width: 100%; min-height: 38px; margin-top: 11px; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--black); background: linear-gradient(135deg, var(--green), #d8ff86); font: inherit; font-size: 10px; font-weight: 800; cursor: pointer; }
+.history-purchase-pay-button:hover { filter: brightness(1.05); }
+.history-payment-items { display: grid; width: 100%; gap: 6px; margin: 0; padding: 0; list-style: none; text-align: left; }
+.history-payment-items li { display: flex; justify-content: space-between; gap: 10px; color: var(--white); font-size: 10px; }
+.history-payment-items li span { flex-shrink: 0; color: var(--muted); }
+.header-actions { display: flex; flex-shrink: 0; align-items: center; gap: 8px; }
+.header-actions .header-cta { gap: 8px; white-space: nowrap; }
+.purchases-dialog { gap: 14px; }
+
+@media (max-width: 560px) {
+  .cart-item { grid-template-columns: 27px 56px minmax(0, 1fr) auto; gap: 8px; }
+  .header-actions { gap: 6px; }
+  .header-actions .header-cta { gap: 5px; padding: 8px 9px; font-size: 9px; }
 }

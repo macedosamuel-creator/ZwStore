@@ -18,6 +18,7 @@ const allProducts = [
   // Edite o campo stock de cada produto para atualizar as quantidades disponíveis.
   // Com stock: 0, o produto aparece como esgotado e não pode ser comprado.
   // Para dar desconto, adicione discount: 10 ao produto (percentual; omita ou use 0 para não dar desconto).
+  // Edite deliveryTime junto ao price para informar o prazo, por exemplo: "1 a 3 dias úteis".
   // Para reunir opções em um único anúncio, use o mesmo variantGroup e informe variantName
   // em cada opção. Cada opção mantém seu próprio preço, desconto, imagem e estoque.
   // Para adicionar outras fotos, inclua images: ["./foto-extra-1.jpg", "./foto-extra-2.jpg"] no produto.
@@ -34,6 +35,7 @@ const allProducts = [
     name: "Capinha iPhone 12 Transparente",
     category: "Celular",
     price: 19.99,
+    deliveryTime: "7 a 30 dias",
     stock: 3,
     rating: 5,
     purchaseCount: 1,
@@ -382,6 +384,7 @@ const allProducts = [
     variantGroup:"ff",
     variantName:"78 Diamantes",
     price: 4,
+    deliveryTime: "Até 24 horas",
     stock: 100,
     rating: 4.9,
     purchaseCount: 861,
@@ -400,6 +403,7 @@ const allProducts = [
     variantGroup:"ff",
     variantName:"120 Diamantes",
     price: 6,
+    deliveryTime: "Até 24 horas",
     stock: 100,
     rating: 4.5,
     purchaseCount: 297,
@@ -419,6 +423,7 @@ const allProducts = [
   variantGroup:"ff",
   variantName:"372 Diamantes",
   price: 16,
+  deliveryTime: "Até 24 horas",
   stock: 100,
   rating: 4.8,
   purchaseCount: 197,
@@ -437,6 +442,7 @@ const allProducts = [
   variantGroup:"ff",
   variantName:"624 Diamantes",
   price: 25,
+  deliveryTime: "Até 24 horas",
   stock: 100,
   rating: 4.0,
   purchaseCount: 951,
@@ -455,6 +461,7 @@ const allProducts = [
   variantGroup:"ff",
   variantName:"1272 Diamantes",
   price: 50,
+  deliveryTime: "Até 24 horas",
   stock: 100,
   rating: 4.0,
   purchaseCount: 51,
@@ -473,6 +480,7 @@ const allProducts = [
   variantGroup:"ff",
   variantName:"2616 Diamantes",
   price: 99,
+  deliveryTime: "Até 24 horas",
   stock: 100,
   rating: 4.7,
   purchaseCount: 21,
@@ -491,6 +499,7 @@ const allProducts = [
   variantGroup:"ff",
   variantName:"6720 Diamantes",
   price: 235,
+  deliveryTime: "Até 24 horas",
   stock: 100,
   rating: 5,
   purchaseCount: 11,
@@ -509,6 +518,7 @@ const allProducts = [
   variantGroup:"ff",
   variantName:"26880 Diamantes",
   price: 929,
+  deliveryTime: "Até 24 horas",
   stock: 100,
   rating: 4.8,
   purchaseCount: 10,
@@ -526,6 +536,7 @@ const allProducts = [
   category: "Jogos",
   variantGroup: "CBLF",
   price: 25,
+  deliveryTime: "Até 24 horas",
   stock: 15,
   rating: 4.7,
   purchaseCount: 14,
@@ -542,6 +553,7 @@ const allProducts = [
   category: "Jogos",
   variantGroup: "CBLF",
   price: 35,
+  deliveryTime: "Até 24 horas",
   stock: 11,
   rating: 4.5,
   purchaseCount: 29,
@@ -559,6 +571,7 @@ const allProducts = [
   category: "Jogos",
   variantGroup: "CBLF",
   price: 55,
+  deliveryTime: "Até 24 horas",
   stock: 7,
   rating: 4.8,
   purchaseCount: 10,
@@ -577,6 +590,7 @@ const allProducts = [
   variantGroup: "Frutas",
   variantName:"Portal",
   price: 15,
+  deliveryTime: "Até 24 horas",
   stock: 7,
   rating: 4.5,
   purchaseCount: 23,
@@ -595,6 +609,7 @@ const allProducts = [
   variantGroup: "Frutas",
   variantName:"Rumble",
   price: 20,
+  deliveryTime: "Até 24 horas",
   stock: 3,
   rating: 4.5,
   purchaseCount: 37,
@@ -613,6 +628,7 @@ const allProducts = [
   variantGroup: "Frutas",
   variantName:"Gás",
   price: 20,
+  deliveryTime: "Até 24 horas",
   stock: 2,
   rating: 4.2,
   purchaseCount: 98,
@@ -629,6 +645,7 @@ const allProducts = [
   name: "💎 CAIXA ROBUX (SORTE🍀) de 1000 até 50.000 Robux! 🔥",
   category: "Jogos",
   price: 25,
+  deliveryTime: "Até 24 horas",
   stock: 1000,
   rating: 4.9,
   purchaseCount: 951,
@@ -655,6 +672,7 @@ const allProducts = [
   image: "./FF.jpg.jpeg",
   images: [],
   videos: [],
+  deliveryTime: "Até 24 horas",
   discount: 10,
   description: "Aproveite a Assinatura Semanal do Free Fire e tenha acesso a benefícios exclusivos durante 7 dias! Receba recompensas especiais, diamantes e vantagens disponíveis no período da assinatura. Ideal para jogadores que desejam aproveitar ainda mais os eventos, adquirir itens e melhorar sua experiência dentro do jogo. Garanta sua assinatura e aproveite todos os benefícios por uma semana!",
 },
@@ -665,6 +683,7 @@ const allProducts = [
   variantGroup:"assinatura-ff",
   variantName:"Assinatura Mensal FF (30 dias)",
   price: 52.50,
+  deliveryTime: "Até 24 horas",
   stock: 1000,
   rating: 4.0,
   purchaseCount: 124,
@@ -683,6 +702,7 @@ const allProducts = [
   variantGroup: "assinatura-ff",
   variantName: "Semanal Econômica FF (7 dias)",
   price: 2.22,
+  deliveryTime: "Até 24 horas",
   stock: 1000,
   rating: 4.0,
   purchaseCount: 210,
@@ -701,6 +721,7 @@ const allProducts = [
   variantName: "Passe Booyah FF",
   category: "Jogos",
   price: 15.50,
+  deliveryTime: "Até 24 horas",
   stock: 1000,
   rating: 4.5,
   purchaseCount: 10,
@@ -719,6 +740,7 @@ const allProducts = [
   variantName: "Passe Booyah Premium Plus FF",
   category: "Jogos",
   price: 45.50,
+  deliveryTime: "Até 24 horas",
   stock: 1000,
   rating: 4.8,
   purchaseCount: 8,
@@ -1132,6 +1154,21 @@ const allProducts = [
 }
 ];
 
+for (const product of allProducts) {
+  if (typeof product.deliveryTime === "string" && product.deliveryTime.trim()) {
+    continue;
+  }
+
+  const categories = Array.isArray(product.category)
+    ? product.category
+    : [product.category];
+  const isGameProduct = categories.some(
+    (category) =>
+      String(category ?? "").trim().toLocaleLowerCase("pt-BR") === "jogos",
+  );
+  product.deliveryTime = isGameProduct ? "Até 24 horas" : "7 a 30 dias";
+}
+
 const IS_GAMES_STORE = document.body.dataset.catalog === "games";
 const PRODUCT_REVIEWS = {
   // Avaliações aprovadas: use o ID do produto como chave.
@@ -1155,6 +1192,13 @@ const PRODUCT_REVIEWS = {
       rating: 4,
       message: "Ficou ótimo, recomendo muito",
     },
+  ],
+  25: [
+    {
+      name: "lu*****l",
+      rating: 5,
+      message: "Achei muito bom, fácil e rápido de comprar, e com descontos incríveis",
+    }
   ],
   37: [
     {
@@ -1215,6 +1259,9 @@ function shuffleProductsForPageLoad(items) {
 const RECENT_PRODUCTS_STORAGE_KEY = IS_GAMES_STORE
   ? "zw-store-rn-games-recent-products"
   : "zw-store-rn-main-recent-products";
+const PRODUCT_CLICK_HISTORY_KEY = IS_GAMES_STORE
+  ? "zw-store-rn-games-product-click-history"
+  : "zw-store-rn-main-product-click-history";
 
 function loadRecentlyClickedProducts() {
   try {
@@ -1243,8 +1290,39 @@ function rememberRecentlyClickedProduct(productId) {
   }
 }
 
+function loadProductClickHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PRODUCT_CLICK_HISTORY_KEY) || "{}");
+    if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
+    return Object.fromEntries(
+      Object.entries(saved).filter(
+        ([id, count]) =>
+          /^\d+$/.test(id) &&
+          Number.isSafeInteger(count) &&
+          count > 0,
+      ),
+    );
+  } catch (error) {
+    console.warn("Não foi possível carregar o histórico de produtos.", error);
+    return {};
+  }
+}
+
+function recordProductClick(productId) {
+  if (!Number.isSafeInteger(productId)) return;
+  const history = loadProductClickHistory();
+  const key = String(productId);
+  history[key] = Math.min(Number.MAX_SAFE_INTEGER, (history[key] || 0) + 1);
+  try {
+    localStorage.setItem(PRODUCT_CLICK_HISTORY_KEY, JSON.stringify(history));
+  } catch (error) {
+    console.warn("Não foi possível salvar o histórico de produtos.", error);
+  }
+}
+
 const pageLoadProducts = shuffleProductsForPageLoad(products);
 const initialRecentIds = loadRecentlyClickedProducts();
+const initialProductClickHistory = loadProductClickHistory();
 const productGroups = new Map();
 pageLoadProducts.forEach((product) => {
   const groupKey = product.variantGroup || `product-${product.id}`;
@@ -1284,6 +1362,7 @@ const GAME_PRODUCT_IDS = {
   roblox: new Set([37]),
   "blox fruits": new Set([31, 32, 33, 34, 35, 36]),
 };
+let cachedCatalogProducts = null;
 
 const productGrid = document.querySelector("#product-grid");
 const emptyState = document.querySelector("#empty-state");
@@ -1302,6 +1381,7 @@ const productDetailDiscountBadge = document.querySelector("#product-detail-disco
 const productDetailTitle = document.querySelector("#product-detail-title");
 const productDetailCategory = document.querySelector("#product-detail-category");
 const productDetailPrice = document.querySelector("#product-detail-price");
+const productDetailDelivery = document.querySelector("#product-detail-delivery");
 const productDetailVariants = document.querySelector("#product-detail-variants");
 const productDetailDescription = document.querySelector("#product-detail-description");
 const productDetailStars = document.querySelector("#product-detail-stars");
@@ -1315,9 +1395,21 @@ const productShareStatus = document.querySelector("#product-share-status");
 const productShareWhatsapp = document.querySelector("#product-share-whatsapp");
 const productShareUrlInput = document.querySelector("#product-share-url");
 const cartBackdrop = document.querySelector("#cart-backdrop");
+const purchasesBackdrop = document.querySelector("#purchases-backdrop");
 const cartItems = document.querySelector("#cart-items");
 const cartEmpty = document.querySelector("#cart-empty");
+const cartSelectionNotice = document.querySelector("#cart-selection-notice");
 const cartSummary = document.querySelector("#cart-summary");
+const purchaseHistory = document.querySelector("#purchase-history");
+const purchaseHistoryEmpty = document.querySelector("#purchase-history-empty");
+const purchaseCount = document.querySelector("#purchase-count");
+const historyPaymentPanel = document.querySelector("#history-payment-panel");
+const historyPixAmount = document.querySelector("#history-pix-amount");
+const historyPixCode = document.querySelector("#history-pix-code");
+const historyPixQrCode = document.querySelector("#history-pix-qr-code");
+const historyPaymentItems = document.querySelector("#history-payment-items");
+const historyPaymentNotice = document.querySelector("#history-payment-notice");
+const historySendOrderButton = document.querySelector("#history-send-order-button");
 const cartCount = document.querySelector("#cart-count");
 const cartTotal = document.querySelector("#cart-total");
 const cartSubtotal = document.querySelector("#cart-subtotal");
@@ -1355,6 +1447,8 @@ const ORDER_SEND_CLICK_LIMIT = 5;
 const CART_STORAGE_KEY = IS_GAMES_STORE
   ? "zw-store-rn-games-cart"
   : "nexora-cia-cart";
+const CART_SELECTION_STORAGE_KEY = `${CART_STORAGE_KEY}-unselected`;
+const PURCHASE_HISTORY_STORAGE_KEY = "zw-store-rn-purchase-history";
 const CUSTOMER_STORAGE_KEY = "zw-store-rn-customer";
 const GAME_CUSTOMER_STORAGE_KEY = "zw-store-rn-games-customer";
 const HIDDEN_FROM_ALL_PRODUCTS = new Set(["jogos"]);
@@ -1365,6 +1459,7 @@ const CATEGORY_ALIASES = {
 };
 let activeCategory = "Todos";
 let cart = loadCart();
+let unselectedCartProductIds = loadCartSelection();
 let cartBeforeDirectPurchase = null;
 let activeDetailProductId = null;
 let productDetailTrigger = null;
@@ -1375,6 +1470,9 @@ let gallerySwipeStartY = null;
 let gallerySwipeDeltaX = 0;
 let paymentConfirmationAttempts = 0;
 let paymentTabWasHidden = false;
+let activePurchaseId = null;
+let activePurchaseSnapshot = null;
+let orderSubmissionCompleted = false;
 saveCart();
 
 function normalizeCategory(category) {
@@ -1425,6 +1523,15 @@ function formatPrice(price) {
     style: "currency",
     currency: "BRL",
   }).format(price);
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function formatCompactCount(count) {
@@ -1478,13 +1585,104 @@ function getDisplayProductName(product) {
 }
 
 function getCatalogProducts() {
+  if (cachedCatalogProducts) return [...cachedCatalogProducts];
   const seenGroups = new Set();
-  return products.filter((product) => {
+  const catalogProducts = products.filter((product) => {
     const group = product.variantGroup || `product-${product.id}`;
     if (seenGroups.has(group)) return false;
     seenGroups.add(group);
     return true;
   });
+  const clickHistory = initialProductClickHistory;
+  const clickedProducts = Object.entries(clickHistory)
+    .map(([id, count]) => ({
+      product: products.find((item) => item.id === Number(id)),
+      count,
+    }))
+    .filter((entry) => entry.product);
+
+  if (clickedProducts.length === 0) {
+    cachedCatalogProducts = catalogProducts;
+    return [...cachedCatalogProducts];
+  }
+
+  const getNameTokens = (product) =>
+    new Set(
+      normalizeCategory(getDisplayProductName(product))
+        .split(/[^a-z0-9]+/)
+        .filter((token) => token.length > 2),
+    );
+  const getProductProfile = (product) => {
+    const variants = getProductVariants(product);
+    return {
+      product,
+      variants,
+      categories: new Set(
+        variants.flatMap((variant) => getProductCategories(variant)),
+      ),
+      nameTokens: variants.map(getNameTokens),
+    };
+  };
+  const profiles = clickedProducts.map(({ product, count }) => ({
+    ...getProductProfile(product),
+    count,
+  }));
+  const candidateProfiles = catalogProducts.map(getProductProfile);
+  const getNameSimilarity = (firstTokens, secondTokens) => {
+    if (firstTokens.size === 0 || secondTokens.size === 0) return 0;
+    const sharedTokens = [...firstTokens].filter((token) => secondTokens.has(token)).length;
+    return sharedTokens / new Set([...firstTokens, ...secondTokens]).size;
+  };
+  const rankedProducts = candidateProfiles.map((candidate) => {
+    const interestScore = profiles.reduce((score, clicked) => {
+      const sharesCategory = [...clicked.categories].some((category) =>
+        candidate.categories.has(category),
+      );
+      let nameSimilarity = 0;
+      clicked.nameTokens.forEach((clickedTokens) => {
+        candidate.nameTokens.forEach((candidateTokens) => {
+          nameSimilarity = Math.max(
+            nameSimilarity,
+            getNameSimilarity(clickedTokens, candidateTokens),
+          );
+        });
+      });
+      const sameGroup = clicked.product.variantGroup
+        ? clicked.product.variantGroup === candidate.product.variantGroup
+        : clicked.product.id === candidate.product.id;
+
+      return score +
+        clicked.count * (sharesCategory ? 1 : 0) +
+        clicked.count * nameSimilarity * 2 +
+        clicked.count * (sameGroup ? 0.25 : 0);
+    }, 0);
+    const variantIds = candidate.variants.map((variant) => variant.id);
+    const recentPriority = initialRecentIds.findIndex((id) => variantIds.includes(id));
+
+    return {
+      product: candidate.product,
+      interestScore,
+      variedScore:
+        interestScore +
+        (Math.random() - 0.5) * Math.max(0.2, interestScore * 0.18),
+      recentPriority:
+        recentPriority === -1 ? initialRecentIds.length : recentPriority,
+    };
+  });
+  cachedCatalogProducts = rankedProducts
+    .sort((first, second) => {
+      const firstIsRecent = first.recentPriority < initialRecentIds.length;
+      const secondIsRecent = second.recentPriority < initialRecentIds.length;
+      if (firstIsRecent || secondIsRecent) {
+        if (firstIsRecent && secondIsRecent) {
+          return first.recentPriority - second.recentPriority;
+        }
+        return firstIsRecent ? -1 : 1;
+      }
+      return second.variedScore - first.variedScore;
+    })
+    .map(({ product }) => product);
+  return [...cachedCatalogProducts];
 }
 
 function getCartDiscountPercent(eligibleSubtotalCents) {
@@ -1665,6 +1863,8 @@ function renderProducts() {
         const outOfStock = availableVariants.length === 0;
         const discountPercent = getDiscountPercent(product);
         const discountedPrice = getDiscountedPrice(product);
+        const deliveryTime =
+          typeof product.deliveryTime === "string" ? product.deliveryTime.trim() : "";
         const priceVariants = availableVariants.length ? availableVariants : variants;
         const bestVariantPrice = Math.min(...priceVariants.map(getDiscountedPrice));
         const maxVariantDiscount = Math.max(...variants.map(getDiscountPercent));
@@ -1728,6 +1928,7 @@ function renderProducts() {
                   </button>`}
               </div>
             </div>
+            ${deliveryTime ? `<p class="product-card-delivery">Prazo de entrega: ${escapeHtml(deliveryTime)}</p>` : ""}
           </div>
         </article>`;
       },
@@ -1773,14 +1974,214 @@ function loadCart() {
   }
 }
 
+function loadCartSelection() {
+  try {
+    const savedSelection = JSON.parse(
+      localStorage.getItem(CART_SELECTION_STORAGE_KEY) || "[]",
+    );
+    if (!Array.isArray(savedSelection)) {
+      throw new Error("Formato de seleção do carrinho inválido.");
+    }
+
+    return new Set(
+      savedSelection.filter(
+        (id) => typeof id === "string" && Object.hasOwn(cart, id),
+      ),
+    );
+  } catch (error) {
+    console.error("Não foi possível carregar a seleção do carrinho.", error);
+    return new Set();
+  }
+}
+
 function saveCart() {
   try {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    unselectedCartProductIds = new Set(
+      [...unselectedCartProductIds].filter((id) => Object.hasOwn(cart, id)),
+    );
+    localStorage.setItem(
+      CART_SELECTION_STORAGE_KEY,
+      JSON.stringify([...unselectedCartProductIds]),
+    );
     setupNotice.hidden = true;
   } catch (error) {
     console.error("Não foi possível salvar o carrinho neste navegador.", error);
     setupNotice.textContent = "Não foi possível salvar o carrinho neste navegador.";
     setupNotice.hidden = false;
+  }
+}
+
+function loadPurchaseHistory() {
+  try {
+    const savedHistory = JSON.parse(
+      localStorage.getItem(PURCHASE_HISTORY_STORAGE_KEY) || "[]",
+    );
+    if (!Array.isArray(savedHistory)) {
+      throw new Error("Formato de histórico de compras inválido.");
+    }
+
+    return savedHistory
+      .filter(
+        (purchase) =>
+          purchase &&
+          typeof purchase.id === "string" &&
+          typeof purchase.createdAt === "string" &&
+          typeof purchase.store === "string" &&
+          typeof purchase.status === "string" &&
+          Number.isFinite(purchase.total) &&
+          Array.isArray(purchase.items),
+      )
+      .map((purchase) => ({
+        ...purchase,
+        items: purchase.items.filter(
+          (item) =>
+            item &&
+            typeof item.name === "string" &&
+            Number.isSafeInteger(item.quantity) &&
+            item.quantity > 0 &&
+            Number.isFinite(item.unitPrice),
+        ),
+      }));
+  } catch (error) {
+    console.error("Não foi possível carregar o histórico de compras.", error);
+    return [];
+  }
+}
+
+function savePurchaseToHistory(order) {
+  try {
+    const purchase = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      createdAt: new Date().toISOString(),
+      store: STORE.name,
+      status: "Aguardando pagamento",
+      total: order.total,
+      items: order.entries.map(({ product, quantity }) => ({
+        name: getDisplayProductName(product),
+        quantity,
+        unitPrice: getDiscountedPrice(product),
+      })),
+    };
+    const history = loadPurchaseHistory();
+    history.unshift(purchase);
+    localStorage.setItem(PURCHASE_HISTORY_STORAGE_KEY, JSON.stringify(history));
+    renderPurchaseHistory();
+    return purchase.id;
+  } catch (error) {
+    console.error("Não foi possível salvar a compra neste navegador.", error);
+    paymentNotice.textContent =
+      "Pix gerado, mas não foi possível salvar a compra no histórico deste navegador.";
+    return null;
+  }
+}
+
+function updatePurchaseStatus(purchaseId, status) {
+  try {
+    const history = loadPurchaseHistory();
+    const purchase = history.find((entry) => entry.id === purchaseId);
+    if (!purchase) {
+      throw new Error("Compra não encontrada no histórico deste navegador.");
+    }
+
+    purchase.status = status;
+    localStorage.setItem(PURCHASE_HISTORY_STORAGE_KEY, JSON.stringify(history));
+    renderPurchaseHistory();
+    return true;
+  } catch (error) {
+    console.error("Não foi possível atualizar o status da compra.", error);
+    return false;
+  }
+}
+
+function renderPurchaseHistory() {
+  const history = loadPurchaseHistory();
+  purchaseCount.textContent = String(history.length);
+  purchaseHistoryEmpty.hidden = history.length > 0;
+  purchaseHistory.innerHTML = history
+    .map((purchase) => {
+      const date = new Date(purchase.createdAt);
+      const formattedDate = Number.isNaN(date.getTime())
+        ? "Data indisponível"
+        : date.toLocaleString("pt-BR");
+      const items = purchase.items
+        .map(
+          (item) =>
+            `<li>${escapeHtml(item.name)} <span>${item.quantity} × ${formatPrice(item.unitPrice)}</span></li>`,
+        )
+        .join("");
+      const paymentAction =
+        purchase.status === "Aguardando pagamento"
+          ? `<button class="history-purchase-pay-button" type="button" data-pay-purchase="${escapeHtml(purchase.id)}">Pagar esta compra</button>`
+          : "";
+      return `
+        <article class="purchase-history-card">
+          <div class="purchase-history-heading">
+            <strong>${escapeHtml(purchase.store)}</strong>
+            <span>${escapeHtml(formattedDate)}</span>
+          </div>
+          <p class="purchase-history-status${purchase.status === "Pagamento autorizado" ? " is-authorized" : ""}">${escapeHtml(purchase.status)}</p>
+          <ul>${items}</ul>
+          <div class="purchase-history-total"><span>Total</span><strong>${formatPrice(purchase.total)}</strong></div>
+          ${paymentAction}
+        </article>`;
+    })
+    .join("");
+}
+
+function startHistoryPayment(purchaseId) {
+  const purchase = loadPurchaseHistory().find(
+    (entry) => entry.id === purchaseId,
+  );
+  if (!purchase || purchase.status !== "Aguardando pagamento") return;
+
+  historyPaymentPanel.hidden = false;
+  historySendOrderButton.hidden = true;
+  historyPaymentNotice.textContent = "";
+  historyPixAmount.textContent = "";
+  historyPixCode.value = "";
+  historyPixQrCode.removeAttribute("src");
+  historyPaymentItems.replaceChildren();
+  activePurchaseId = null;
+  activePurchaseSnapshot = null;
+  if (!Number.isFinite(purchase.total) || purchase.total <= 0 || !purchase.items.length) {
+    historyPaymentNotice.textContent =
+      "Não foi possível gerar o Pix porque os dados desta compra estão incompletos.";
+    return;
+  }
+  if (!STORE.orderEmail || !STORE.pixKey) {
+    historyPaymentNotice.textContent =
+      "Não foi possível gerar o Pix. Confira os dados de pagamento da loja.";
+    return;
+  }
+
+  try {
+    const payload = createPixPayload(purchase.total);
+    activePurchaseId = purchase.id;
+    activePurchaseSnapshot = purchase;
+    paymentConfirmationAttempts = 0;
+    orderSubmissionCompleted = false;
+    historySendOrderButton.hidden = false;
+    historySendOrderButton.disabled = false;
+    historySendOrderButton.textContent =
+      "Já paguei — enviar pedido por e-mail";
+    historyPixAmount.textContent = formatPrice(purchase.total);
+    historyPixCode.value = payload;
+    historyPixQrCode.src =
+      `https://api.qrserver.com/v1/create-qr-code/?size=240x240&format=png&data=${encodeURIComponent(payload)}`;
+    historyPixQrCode.alt =
+      `QR Code Pix para pagamento de ${formatPrice(purchase.total)}`;
+    historyPaymentItems.innerHTML = purchase.items
+      .map(
+        (item) =>
+          `<li>${escapeHtml(item.name)} <span>${item.quantity} × ${formatPrice(item.unitPrice)}</span></li>`,
+      )
+      .join("");
+    historyPaymentPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } catch (error) {
+    console.error("Não foi possível gerar o Pix desta compra.", error);
+    historyPaymentNotice.textContent =
+      "Não foi possível gerar o Pix desta compra. Confira os dados de pagamento da loja.";
   }
 }
 
@@ -1904,6 +2305,10 @@ function saveCustomerDetails() {
 }
 
 function renderCart() {
+  activePurchaseId = null;
+  activePurchaseSnapshot = null;
+  orderSubmissionCompleted = false;
+  sendOrderButton.disabled = false;
   const isDirectPurchase = cartBeforeDirectPurchase !== null;
   cartTitle.textContent = isDirectPurchase ? "Compra direta" : "Meu carrinho";
   checkoutButton.textContent = IS_GAMES_STORE
@@ -1924,10 +2329,16 @@ function renderCart() {
     .filter((entry) => entry.product);
   const itemCount = entries.reduce((sum, entry) => sum + entry.quantity, 0);
   const order = getOrderDetails();
+  const selectedEntryCount = entries.filter(
+    ({ product }) => !unselectedCartProductIds.has(String(product.id)),
+  ).length;
 
   updateGameCustomerFields(order);
   cartCount.textContent = itemCount;
   cartEmpty.hidden = entries.length > 0;
+  cartSelectionNotice.hidden =
+    entries.length === 0 || selectedEntryCount > 0;
+  checkoutButton.disabled = selectedEntryCount === 0;
   cartSummary.hidden = entries.length === 0;
   if (order) {
     cartSubtotal.textContent = formatPrice(order.subtotal);
@@ -1968,6 +2379,10 @@ function renderCart() {
           : formatPrice(0);
     }
   } else {
+    cartSubtotal.textContent = formatPrice(0);
+    cartTotal.textContent = formatPrice(0);
+    cartDiscountRow.hidden = true;
+    cartVolumeDiscountRow.hidden = true;
     cartDiscountHint.hidden = true;
     if (accountCouponRow) accountCouponRow.hidden = true;
   }
@@ -1978,6 +2393,9 @@ function renderCart() {
         const discountedPrice = getDiscountedPrice(product);
         return `
         <article class="cart-item">
+          <label class="cart-select-item">
+            <input type="checkbox" data-cart-selection="${product.id}" aria-label="Incluir ${escapeHtml(getDisplayProductName(product))} na compra"${unselectedCartProductIds.has(String(product.id)) ? "" : " checked"} />
+          </label>
           <img src="${getProductImages(product)[0] || ""}" alt="" />
           <div class="cart-item-info">
             <h3>${getDisplayProductName(product)}</h3>
@@ -1994,6 +2412,7 @@ function renderCart() {
       },
     )
     .join("");
+  renderPurchaseHistory();
 }
 
 function showCartAddedAnimation(productId, targetButton = null) {
@@ -2025,10 +2444,23 @@ function openCart() {
   document.querySelector("#cart-close").focus();
 }
 
+function openPurchaseHistory() {
+  renderPurchaseHistory();
+  purchasesBackdrop.hidden = false;
+  document.querySelector("#purchases-close").focus();
+}
+
+function closePurchaseHistory() {
+  purchasesBackdrop.hidden = true;
+  document.querySelector("#purchases-open").focus();
+}
+
 function closeCart() {
   cartBackdrop.hidden = true;
   if (cartBeforeDirectPurchase !== null) {
-    cart = cartBeforeDirectPurchase;
+    cart = cartBeforeDirectPurchase.cart;
+    unselectedCartProductIds =
+      cartBeforeDirectPurchase.unselectedProductIds;
     cartBeforeDirectPurchase = null;
     renderCart();
     renderProducts();
@@ -2056,6 +2488,7 @@ function openProductDetails(
     product;
   if (rememberProduct) {
     rememberRecentlyClickedProduct(initialVariant.id);
+    recordProductClick(initialVariant.id);
   }
   activeDetailProductId = initialVariant.id;
   productDetailTrigger = trigger;
@@ -2119,6 +2552,12 @@ function renderProductDetail(product) {
   productDetailPrice.innerHTML = discountPercent
     ? `<s>${formatPrice(product.price)}</s><strong>${formatPrice(getDiscountedPrice(product))}</strong>`
     : `<strong>${formatPrice(product.price)}</strong>`;
+  const deliveryTime =
+    typeof product.deliveryTime === "string" ? product.deliveryTime.trim() : "";
+  productDetailDelivery.textContent = deliveryTime
+    ? `Prazo de entrega: ${deliveryTime}`
+    : "";
+  productDetailDelivery.hidden = !deliveryTime;
   productDetailDescription.textContent =
     product.description ||
     `${getDisplayProductName(product)}. Produto da categoria ${product.category}. Confira o modelo e os detalhes na imagem antes de comprar.`;
@@ -2312,8 +2751,12 @@ function buyProductDirectly(productId) {
   }
   if (product.stock <= 0 || cartBeforeDirectPurchase !== null) return;
 
-  cartBeforeDirectPurchase = { ...cart };
+  cartBeforeDirectPurchase = {
+    cart: { ...cart },
+    unselectedProductIds: new Set(unselectedCartProductIds),
+  };
   cart = { [product.id]: 1 };
+  unselectedCartProductIds = new Set();
   renderCart();
   renderProducts();
   openCart();
@@ -2326,7 +2769,11 @@ function getOrderDetails() {
       product: products.find((item) => item.id === Number(id)),
       quantity,
     }))
-    .filter((entry) => entry.product);
+    .filter(
+      (entry) =>
+        entry.product &&
+        !unselectedCartProductIds.has(String(entry.product.id)),
+    );
 
   if (entries.length === 0) return null;
 
@@ -2403,9 +2850,13 @@ function startPixPayment() {
     return;
   }
 
+  activePurchaseId = null;
+  activePurchaseSnapshot = null;
   try {
     const payload = createPixPayload(order.total);
     paymentConfirmationAttempts = 0;
+    orderSubmissionCompleted = false;
+    sendOrderButton.disabled = false;
     pixAmount.textContent = formatPrice(order.total);
     pixCode.value = payload;
     pixQrCode.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&format=png&data=${encodeURIComponent(payload)}`;
@@ -2413,6 +2864,7 @@ function startPixPayment() {
     paymentNotice.textContent = "";
     sendOrderButton.hidden = false;
     paymentDetails.hidden = false;
+    activePurchaseId = savePurchaseToHistory(order);
     paymentDetails.scrollIntoView({ behavior: "smooth", block: "nearest" });
   } catch (error) {
     console.error("Não foi possível gerar o código Pix.", error);
@@ -2424,37 +2876,57 @@ function startPixPayment() {
 }
 
 function sendOrderByEmail() {
-  if (paymentDetails.hidden || !pixCode.value) return;
-  if (customerForm && !customerForm.reportValidity()) return;
-  if (!saveCustomerDetails()) return;
-  if (!saveGameCustomerDetails()) return;
+  if (orderSubmissionCompleted) return;
+  const isHistoryPayment = activePurchaseSnapshot !== null;
+  const confirmationButton = isHistoryPayment
+    ? historySendOrderButton
+    : sendOrderButton;
+  const confirmationNotice = isHistoryPayment
+    ? historyPaymentNotice
+    : paymentNotice;
+  const activePaymentPanel = isHistoryPayment
+    ? historyPaymentPanel
+    : paymentDetails;
+  const activePixCode = isHistoryPayment ? historyPixCode.value : pixCode.value;
+  if (activePaymentPanel.hidden || !activePixCode) return;
+  if (!isHistoryPayment && customerForm && !customerForm.reportValidity()) return;
+  if (!isHistoryPayment && !saveCustomerDetails()) return;
+  if (!isHistoryPayment && !saveGameCustomerDetails()) return;
 
-  sendOrderButton.classList.remove("click-effect");
-  void sendOrderButton.offsetWidth;
-  sendOrderButton.classList.add("click-effect");
+  confirmationButton.classList.remove("click-effect");
+  void confirmationButton.offsetWidth;
+  confirmationButton.classList.add("click-effect");
   paymentConfirmationAttempts += 1;
   if (paymentConfirmationAttempts < ORDER_SEND_CLICK_LIMIT) {
-    paymentNotice.textContent =
+    confirmationNotice.textContent =
       "Pix não enviado. Confira o pagamento e tente novamente.";
     return;
   }
 
-  const order = getOrderDetails();
+  const order = isHistoryPayment
+    ? activePurchaseSnapshot
+    : getOrderDetails();
   if (!order) return;
   if (
+    !isHistoryPayment &&
     order.couponDiscountCents > 0 &&
     !window.ZWStoreAccount?.consumeCoupon(order.coupon.id)
   ) {
-    paymentNotice.textContent =
+    confirmationNotice.textContent =
       "Não foi possível validar ou marcar o cupom como usado. Atualize o carrinho e tente novamente.";
-    paymentDetails.hidden = false;
+    activePaymentPanel.hidden = false;
     return;
   }
-  const savings = order.subtotalCents - order.totalCents;
+  const savings = isHistoryPayment
+    ? 0
+    : order.subtotalCents - order.totalCents;
 
   const message = [
-    `Olá! Quero fazer um pedido na ${STORE.name}:`,
-    ...(customerForm
+    `Olá! Quero fazer um pedido na ${order.store || STORE.name}:`,
+    ...(isHistoryPayment
+      ? ["", "Reenvio de cobrança de uma compra pendente."]
+      : []),
+    ...(!isHistoryPayment && customerForm
       ? [
           "",
           "Dados do cliente:",
@@ -2466,7 +2938,7 @@ function sendOrderByEmail() {
           `E-mail: ${customerForm.elements.namedItem("email").value.trim()}`,
         ]
       : []),
-    ...(gameCustomerForm && !gameCustomerForm.hidden
+    ...(!isHistoryPayment && gameCustomerForm && !gameCustomerForm.hidden
       ? [
           "",
           "Dados do jogo:",
@@ -2482,19 +2954,26 @@ function sendOrderByEmail() {
         ]
       : []),
     "",
-    ...order.entries.map(
-      ({ product, quantity }) =>
-        `• ${getDisplayProductName(product)} — ${quantity} x ${formatPrice(getDiscountedPrice(product))}${getDiscountPercent(product) ? ` (${getDiscountPercent(product)}% OFF)` : ""} = ${formatPrice(getDiscountedPrice(product) * quantity)}`,
-    ),
+    ...(isHistoryPayment
+      ? order.items.map(
+          (item) =>
+            `• ${item.name} — ${item.quantity} x ${formatPrice(item.unitPrice)} = ${formatPrice(item.unitPrice * item.quantity)}`,
+        )
+      : order.entries.map(
+          ({ product, quantity }) =>
+            `• ${getDisplayProductName(product)} — ${quantity} x ${formatPrice(getDiscountedPrice(product))}${getDiscountPercent(product) ? ` (${getDiscountPercent(product)}% OFF)` : ""} = ${formatPrice(getDiscountedPrice(product) * quantity)}`,
+        )),
     "",
-    `Subtotal: ${formatPrice(order.subtotal)}`,
-    ...(order.productSavingsCents > 0
+    ...(isHistoryPayment
+      ? []
+      : [`Subtotal: ${formatPrice(order.subtotal)}`]),
+    ...(!isHistoryPayment && order.productSavingsCents > 0
       ? [`Descontos nos produtos: − ${formatPrice(order.productSavingsCents / 100)}`]
       : []),
-    ...(order.cartDiscountCents > 0
+    ...(!isHistoryPayment && order.cartDiscountCents > 0
       ? [`Desconto no carrinho (${order.cartDiscountPercent}%): − ${formatPrice(order.cartDiscountCents / 100)}`]
       : []),
-    ...(order.couponDiscountCents > 0
+    ...(!isHistoryPayment && order.couponDiscountCents > 0
       ? [`Cupom ${order.coupon.code} (${order.coupon.percent}%): − ${formatPrice(order.couponDiscountCents / 100)}`]
       : []),
     ...(savings > 0
@@ -2502,10 +2981,10 @@ function sendOrderByEmail() {
       : []),
     `Total dos produtos: ${formatPrice(order.total)}`,
   ].join("\n");
-  const customerName = customerForm
+  const customerName = !isHistoryPayment && customerForm
     ? customerForm.elements.namedItem("name").value.trim()
     : "cliente";
-  const emailSubject = `Pedido ${STORE.name} — ${customerName}`;
+  const emailSubject = `Pedido ${order.store || STORE.name} — ${customerName}`;
   const mailtoLink = document.createElement("a");
   mailtoLink.href =
     `mailto:${STORE.orderEmail}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(message)}`;
@@ -2522,15 +3001,25 @@ function sendOrderByEmail() {
     su: emailSubject,
     body: message,
   }).toString();
-  paymentNotice.textContent =
-    "Seu app de e-mail deve abrir com o pedido pronto. Se não abrir, ";
+  const purchaseAuthorized = updatePurchaseStatus(
+    activePurchaseId,
+    "Pagamento autorizado",
+  );
+  orderSubmissionCompleted = true;
+  confirmationButton.disabled = true;
+  confirmationButton.textContent = purchaseAuthorized
+    ? "Pagamento autorizado"
+    : "Pedido preparado";
+  confirmationNotice.textContent = purchaseAuthorized
+    ? "Status atualizado para pagamento autorizado. Seu app de e-mail deve abrir com o pedido pronto. Se não abrir, "
+    : "O pedido foi preparado, mas não foi possível atualizar o histórico. Se não abrir, ";
   const gmailFallback = document.createElement("a");
   gmailFallback.className = "review-email-fallback";
   gmailFallback.href = gmailComposeUrl.toString();
   gmailFallback.target = "_blank";
   gmailFallback.rel = "noopener noreferrer";
   gmailFallback.textContent = "compor pelo Gmail";
-  paymentNotice.append(gmailFallback);
+  confirmationNotice.append(gmailFallback);
 }
 
 function selectCategory(category) {
@@ -2689,9 +3178,29 @@ cartItems.addEventListener("click", (event) => {
   renderProducts();
 });
 
+cartItems.addEventListener("change", (event) => {
+  const checkbox = event.target.closest("[data-cart-selection]");
+  if (!checkbox) return;
+
+  const productId = checkbox.dataset.cartSelection;
+  if (checkbox.checked) {
+    unselectedCartProductIds.delete(productId);
+  } else {
+    unselectedCartProductIds.add(productId);
+  }
+  if (cartBeforeDirectPurchase === null) saveCart();
+  renderCart();
+});
+
 searchInput.addEventListener("input", renderProducts);
 document.querySelector("#cart-open").addEventListener("click", openCart);
 document.querySelector("#cart-close").addEventListener("click", closeCart);
+document.querySelector("#purchases-open").addEventListener("click", openPurchaseHistory);
+document.querySelector("#purchases-close").addEventListener("click", closePurchaseHistory);
+purchaseHistory.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-pay-purchase]");
+  if (button) startHistoryPayment(button.dataset.payPurchase);
+});
 document.querySelector("#cart-coupon-select")?.addEventListener("change", renderCart);
 document.addEventListener("zwstorecouponchange", renderCart);
 if (gameCustomerForm) {
@@ -2720,6 +3229,7 @@ if (customerForm) {
   checkoutButton.addEventListener("click", startPixPayment);
 }
 document.querySelector("#send-order-button").addEventListener("click", sendOrderByEmail);
+document.querySelector("#history-send-order-button").addEventListener("click", sendOrderByEmail);
 document.querySelector("#copy-pix-button").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(pixCode.value);
@@ -2729,6 +3239,18 @@ document.querySelector("#copy-pix-button").addEventListener("click", async () =>
     pixCode.focus();
     pixCode.select();
     paymentNotice.textContent =
+      "Não foi possível copiar automaticamente. Selecione e copie o código Pix.";
+  }
+});
+document.querySelector("#history-copy-pix-button").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(historyPixCode.value);
+    historyPaymentNotice.textContent = "Código Pix copiado.";
+  } catch (error) {
+    console.error("Não foi possível copiar o código Pix desta compra.", error);
+    historyPixCode.focus();
+    historyPixCode.select();
+    historyPaymentNotice.textContent =
       "Não foi possível copiar automaticamente. Selecione e copie o código Pix.";
   }
 });
@@ -2744,6 +3266,10 @@ document.querySelector("#subscription-copy-pix")?.addEventListener("click", asyn
 });
 pixQrCode.addEventListener("error", () => {
   paymentNotice.textContent =
+    "Não foi possível carregar o QR Code. Você ainda pode copiar o código Pix abaixo.";
+});
+historyPixQrCode.addEventListener("error", () => {
+  historyPaymentNotice.textContent =
     "Não foi possível carregar o QR Code. Você ainda pode copiar o código Pix abaixo.";
 });
 document.addEventListener("visibilitychange", () => {
@@ -2787,9 +3313,16 @@ document.addEventListener("approved-product-reviews-loaded", (event) => {
 cartBackdrop.addEventListener("click", (event) => {
   if (event.target === cartBackdrop) closeCart();
 });
+document.querySelector("#purchases-backdrop").addEventListener("click", (event) => {
+  if (event.target === purchasesBackdrop) closePurchaseHistory();
+});
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !productDetailBackdrop.hidden) {
     closeProductDetails();
+    return;
+  }
+  if (event.key === "Escape" && !purchasesBackdrop.hidden) {
+    closePurchaseHistory();
     return;
   }
   if (event.key === "Escape" && !cartBackdrop.hidden) closeCart();

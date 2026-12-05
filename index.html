@@ -37,9 +37,14 @@
         <a href="#sobre">Sobre a loja</a>
       </nav>
       <!-- <a class="header-cta account-trigger" href="#conta">Minha Conta</a> -->
-      <button class="header-cta cart-trigger" id="cart-open" type="button" aria-haspopup="dialog" aria-controls="cart-dialog">
-        Carrinho <span class="cart-count" id="cart-count">0</span>
-      </button>
+      <div class="header-actions">
+        <button class="header-cta cart-trigger" id="cart-open" type="button" aria-haspopup="dialog" aria-controls="cart-dialog">
+          Carrinho <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="header-cta purchases-trigger" id="purchases-open" type="button" aria-haspopup="dialog" aria-controls="purchases-dialog">
+          Minhas compras <span class="cart-count" id="purchase-count">0</span>
+        </button>
+      </div>
     </header>
 
     <main>
@@ -115,6 +120,7 @@
             <span class="product-category" id="product-detail-category"></span>
             <h2 id="product-detail-title"></h2>
             <div class="product-detail-price" id="product-detail-price"></div>
+            <p class="product-detail-delivery" id="product-detail-delivery" hidden></p>
             <div class="product-detail-variants" id="product-detail-variants" hidden></div>
             <div class="product-detail-stats">
               <div>
@@ -192,6 +198,7 @@
           </div>
           <div class="cart-items" id="cart-items" aria-live="polite"></div>
           <p class="cart-empty" id="cart-empty">Seu carrinho ainda está vazio. Escolha seus produtos favoritos!</p>
+          <p class="cart-selection-notice" id="cart-selection-notice" role="status" hidden>Marque ao menos um produto para continuar.</p>
           <div class="cart-summary" id="cart-summary" hidden>
             <div class="cart-total"><span>Subtotal</span><strong id="cart-subtotal"></strong></div>
             <div class="cart-discount" id="cart-discount-row" hidden><span>Descontos nos produtos</span><strong id="cart-discount"></strong></div>
@@ -247,6 +254,32 @@
               <button class="send-order-button" id="send-order-button" type="button" hidden>Já paguei — enviar pedido por e-mail</button>
             </section>
           </div>
+        </section>
+      </div>
+
+      <div class="cart-backdrop purchases-backdrop" id="purchases-backdrop" hidden>
+        <section class="cart-dialog purchases-dialog" id="purchases-dialog" role="dialog" aria-modal="true" aria-labelledby="purchase-history-title">
+          <div class="cart-heading">
+            <div>
+              <span class="eyebrow">SEUS PEDIDOS</span>
+              <h2 id="purchase-history-title">Minhas compras</h2>
+            </div>
+            <button class="cart-close" id="purchases-close" type="button" aria-label="Fechar minhas compras">×</button>
+          </div>
+          <p class="purchase-history-empty" id="purchase-history-empty">Suas compras feitas neste navegador aparecerão aqui.</p>
+          <div class="purchase-history-list" id="purchase-history" aria-live="polite"></div>
+          <section class="payment-details history-payment-panel" id="history-payment-panel" aria-labelledby="history-payment-title" hidden>
+            <h3 id="history-payment-title">Pagar esta compra</h3>
+            <strong class="pix-amount" id="history-pix-amount"></strong>
+            <p>Este pagamento inclui somente os produtos desta compra pendente.</p>
+            <ul class="history-payment-items" id="history-payment-items"></ul>
+            <img class="pix-qr-code" id="history-pix-qr-code" alt="" width="240" height="240" />
+            <label class="pix-code-label" for="history-pix-code">Código Pix copia e cola</label>
+            <textarea id="history-pix-code" class="pix-code" readonly rows="4" aria-label="Código Pix copia e cola"></textarea>
+            <button class="copy-pix-button" id="history-copy-pix-button" type="button">Copiar código Pix</button>
+            <p class="payment-notice" id="history-payment-notice" role="status"></p>
+            <button class="send-order-button" id="history-send-order-button" type="button">Já paguei — enviar pedido por e-mail</button>
+          </section>
         </section>
       </div>
 

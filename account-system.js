@@ -33,10 +33,51 @@
   let storageError = "";
   let storeLoadFailed = false;
 
+  function deepClone(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  function validateStore(parsed) {
+    if (
+      parsed?.version !== 1 ||
+      !Array.isArray(parsed.users) ||
+      !parsed.settings ||
+      !Number.isSafeInteger(parsed.settings.expiryDays) ||
+      parsed.settings.expiryDays < 1 ||
+      parsed.settings.expiryDays > 365 ||
+      !Number.isSafeInteger(parsed.settings.minimumCents) ||
+      parsed.settings.minimumCents < 0
+    ) {
+      throw new Error("Formato dos dados locais inválido.");
+    }
+
+    parsed.users.forEach((user) => {
+      if (
+        !user ||
+        typeof user.email !== "string" ||
+        typeof user.name !== "string" ||
+        typeof user.passwordHash !== "string" ||
+        typeof user.salt !== "string" ||
+        !user.subscription ||
+        typeof user.subscription.active !== "boolean" ||
+        !Array.isArray(user.subscription.cycles) ||
+        !Number.isSafeInteger(user.spins) ||
+        user.spins < 0 ||
+        !Number.isSafeInteger(user.appliedEntitlementRevision) ||
+        user.appliedEntitlementRevision < 0 ||
+        !Array.isArray(user.coupons) ||
+        !Array.isArray(user.history)
+      ) {
+        throw new Error("Uma conta local contém dados inválidos.");
+      }
+    });
+  }
+
   function readStore() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (!saved) {
+        storeLoadFailed = false;
         return {
           version: 1,
           users: [],
@@ -44,13 +85,8 @@
         };
       }
       const parsed = JSON.parse(saved);
-      if (
-        parsed?.version !== 1 ||
-        !Array.isArray(parsed.users) ||
-        !parsed.settings
-      ) {
-        throw new Error("Formato dos dados locais inválido.");
-      }
+      validateStore(parsed);
+      storeLoadFailed = false;
       return parsed;
     } catch (error) {
       storeLoadFailed = true;
@@ -80,8 +116,33 @@
   }
 
   function getCurrentUser() {
-    const email = localStorage.getItem("zw-store-rn-local-session");
+    let email = null;
+    try {
+      email = localStorage.getItem("zw-store-rn-local-session");
+    } catch (error) {
+      console.error("Não foi possível acessar a sessão local.", error);
+    }
     return store.users.find((user) => user.email === email) || null;
+  }
+
+  function setLocalSession(email) {
+    try {
+      if (email) {
+        if (!setLocalSession(email)) {
+          store.users.pop();
+          saveStore();
+          setStatus(authStatus, storageError, true);
+          return;
+        }
+      } else {
+        localStorage.removeItem("zw-store-rn-local-session");
+      }
+      return true;
+    } catch (error) {
+      storageError = "Não foi possível atualizar a sessão local.";
+      console.error(storageError, error);
+      return false;
+    }
   }
 
   function currentCoupon() {
@@ -131,7 +192,8 @@
 
   function statusForCoupon(coupon) {
     if (coupon.status === "used") return "utilizado";
-    if (Date.parse(coupon.expiresAt) <= Date.now()) return "expirado";
+    const expiresAt = Date.parse(coupon.expiresAt);
+    if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) return "expirado";
     return "disponível";
   }
 
@@ -140,6 +202,7 @@
       message,
       date: new Date().toISOString(),
     });
+    if (user.history.length > 100) user.history.length = 100;
   }
 
   function applyConfiguredEntitlement(user) {
@@ -157,7 +220,7 @@
     if (user.appliedEntitlementRevision === config.revision) return true;
 
     const index = store.users.findIndex((entry) => entry.email === user.email);
-    const previous = JSON.parse(JSON.stringify(user));
+    const previous = deepClone(user);
     const renewedAt = new Date().toISOString();
     user.subscription.active = config.active;
     user.spins = config.spins;
@@ -209,7 +272,10 @@
   }
 
   function getDateLabel(value) {
-    return new Date(value).toLocaleDateString("pt-BR");
+    const date = new Date(value);
+    return Number.isNaN(date.getTime())
+      ? "data inválida"
+      : date.toLocaleDateString("pt-BR");
   }
 
   function renderWheel() {
@@ -408,6 +474,7 @@
       byId("account-login-form").addEventListener("submit", async (event) => {
         event.preventDefault();
         const form = event.currentTarget;
+        const submitButton = form.querySelector('[type="submit"]');
         const email = form.elements.email.value.trim().toLocaleLowerCase("pt-BR");
         const password = form.elements.password.value;
         const user = store.users.find((entry) => entry.email === email);
@@ -416,6 +483,7 @@
           return;
         }
         try {
+          submitButton.disabled = true;
           const hash = await hashPassword(password, user.salt);
           if (hash !== user.passwordHash) {
             setStatus(authStatus, "E-mail ou senha incorretos.", true);
@@ -425,7 +493,10 @@
             setStatus(authStatus, storageError, true);
             return;
           }
-          localStorage.setItem("zw-store-rn-local-session", user.email);
+          if (!setLocalSession(user.email)) {
+            setStatus(authStatus, storageError, true);
+            return;
+          }
           form.reset();
           setStatus(authStatus, "", false);
           renderAccount();
@@ -433,19 +504,31 @@
         } catch (error) {
           console.error("Não foi possível validar a conta local.", error);
           setStatus(authStatus, error.message, true);
+        } finally {
+          submitButton.disabled = false;
         }
       });
       byId("account-register-form").addEventListener("submit", async (event) => {
         event.preventDefault();
         const form = event.currentTarget;
+        const submitButton = form.querySelector('[type="submit"]');
         const name = form.elements.name.value.trim();
         const email = form.elements.email.value.trim().toLocaleLowerCase("pt-BR");
         const password = form.elements.password.value;
+        if (!name) {
+          setStatus(authStatus, "Informe seu nome.", true);
+          return;
+        }
+        if (password.length < 8) {
+          setStatus(authStatus, "A senha deve ter pelo menos 8 caracteres.", true);
+          return;
+        }
         if (store.users.some((user) => user.email === email)) {
           setStatus(authStatus, "Já existe uma conta local com este e-mail.", true);
           return;
         }
         try {
+          submitButton.disabled = true;
           const salt = randomHex(16);
           const user = {
             name,
@@ -477,10 +560,12 @@
         } catch (error) {
           console.error("Não foi possível criar a conta local.", error);
           setStatus(authStatus, error.message, true);
+        } finally {
+          submitButton.disabled = false;
         }
       });
       byId("account-logout").addEventListener("click", () => {
-        localStorage.removeItem("zw-store-rn-local-session");
+        setLocalSession(null);
         localStorage.removeItem(ACTIVE_COUPON_KEY);
         renderAccount();
         document.dispatchEvent(new CustomEvent("zwstorecouponchange"));
@@ -498,7 +583,7 @@
         const index = store.users.findIndex((entry) => entry.email === selectedAdminEmail);
         const user = store.users[index];
         if (!user) return;
-        const previous = JSON.parse(JSON.stringify(user));
+        const previous = deepClone(user);
         const active = !user.subscription.active;
         user.subscription.active = active;
         if (active) {
@@ -522,7 +607,7 @@
           setStatus(adminStatus, "Informe um ajuste inteiro diferente de zero, sem deixar os giros negativos.", true);
           return;
         }
-        const previous = JSON.parse(JSON.stringify(user));
+        const previous = deepClone(user);
         user.spins += amount;
         if (amount > 0) {
           const renewedAt = new Date().toISOString();
@@ -541,15 +626,17 @@
       byId("save-coupon-rules").addEventListener("click", () => {
         const expiryDays = Number(byId("coupon-expiry-days").value);
         const minimum = Number(byId("coupon-minimum").value);
+        const minimumCents = Math.round(minimum * 100);
         if (
           !Number.isSafeInteger(expiryDays) || expiryDays < 1 || expiryDays > 365 ||
-          !Number.isFinite(minimum) || minimum < 0
+          !Number.isFinite(minimum) || minimum < 0 ||
+          !Number.isSafeInteger(minimumCents)
         ) {
           setStatus(adminStatus, "Defina validade entre 1 e 365 dias e mínimo de compra igual ou maior que zero.", true);
           return;
         }
         const previous = { ...store.settings };
-        store.settings = { expiryDays, minimumCents: Math.round(minimum * 100) };
+        store.settings = { expiryDays, minimumCents };
         if (!saveStore()) {
           store.settings = previous;
           return setStatus(adminStatus, storageError, true);
@@ -591,38 +678,54 @@
       byId("wheel-result").textContent = "Você não tem giros disponíveis.";
       return;
     }
-    const resultIndex = drawPrizeIndex();
-    const percent = PRIZE_ODDS[resultIndex].percent;
-    const couponId = randomHex(12);
-    const receivedAt = new Date();
-    const expiresAt = new Date(receivedAt);
-    expiresAt.setDate(expiresAt.getDate() + store.settings.expiryDays);
-    let code;
-    do {
-      code = `ZW${percent}-${randomHex(8).toUpperCase()}`;
-    } while (store.users.some((entry) =>
-      entry.coupons.some((existing) => existing.code === code),
-    ));
-    const coupon = {
-      id: couponId,
-      code,
-      percent,
-      receivedAt: receivedAt.toISOString(),
-      expiresAt: expiresAt.toISOString(),
-      minimumCents: store.settings.minimumCents,
-      status: "available",
-    };
-    user.spins -= 1;
-    user.coupons.unshift(coupon);
-    addLog(user, `Roleta: recebeu cupom de ${percent}%.`);
-    if (!saveStore()) {
-      user.spins += 1;
-      user.coupons.shift();
-      user.history.shift();
-      byId("wheel-result").textContent = storageError;
+    isSpinning = true;
+    const previous = deepClone(user);
+    let resultIndex;
+    let coupon;
+    let percent;
+    try {
+      resultIndex = drawPrizeIndex();
+      percent = PRIZE_ODDS[resultIndex].percent;
+      const couponId = randomHex(12);
+      const receivedAt = new Date();
+      const expiresAt = new Date(receivedAt);
+      expiresAt.setDate(expiresAt.getDate() + store.settings.expiryDays);
+      let code;
+      do {
+        code = `ZW${percent}-${randomHex(8).toUpperCase()}`;
+      } while (store.users.some((entry) =>
+        entry.coupons.some((existing) => existing.code === code),
+      ));
+      coupon = {
+        id: couponId,
+        code,
+        percent,
+        receivedAt: receivedAt.toISOString(),
+        expiresAt: expiresAt.toISOString(),
+        minimumCents: store.settings.minimumCents,
+        status: "available",
+      };
+      user.spins -= 1;
+      user.coupons.unshift(coupon);
+      addLog(user, `Roleta: recebeu cupom de ${percent}%.`);
+    } catch (error) {
+      isSpinning = false;
+      const index = store.users.findIndex((entry) => entry.email === user.email);
+      if (index >= 0) store.users[index] = previous;
+      console.error("Não foi possível gerar o cupom.", error);
+      byId("wheel-result").textContent =
+        error.message || "Não foi possível gerar o cupom.";
+      renderAccount();
       return;
     }
-    isSpinning = true;
+    if (!saveStore()) {
+      const index = store.users.findIndex((entry) => entry.email === user.email);
+      if (index >= 0) store.users[index] = previous;
+      isSpinning = false;
+      byId("wheel-result").textContent = storageError;
+      renderAccount();
+      return;
+    }
     renderAccount();
     byId("wheel-result").classList.remove("is-winner");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -653,10 +756,12 @@
     const user = getCurrentUser();
     if (!user) return false;
     const coupon = user.coupons.find((entry) => entry.id === couponId);
+    const expiresAt = Date.parse(coupon?.expiresAt);
     if (
       !coupon ||
       coupon.status !== "available" ||
-      Date.parse(coupon.expiresAt) <= Date.now()
+      !Number.isFinite(expiresAt) ||
+      expiresAt <= Date.now()
     ) {
       return false;
     }

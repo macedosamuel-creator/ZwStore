@@ -197,7 +197,12 @@
             <button class="cart-close" id="cart-close" type="button" aria-label="Fechar carrinho">×</button>
           </div>
           <div class="cart-items" id="cart-items" aria-live="polite"></div>
-          <p class="cart-empty" id="cart-empty">Seu carrinho ainda está vazio. Escolha seus produtos favoritos!</p>
+          <div class="cart-empty" id="cart-empty" hidden>
+            <span class="cart-empty-icon" aria-hidden="true">🛒</span>
+            <strong>Seu carrinho está vazio</strong>
+            <p>Adicione seus achadinhos favoritos e volte aqui para finalizar.</p>
+            <button class="cart-empty-action" id="cart-empty-action" type="button">Ver produtos</button>
+          </div>
           <p class="cart-selection-notice" id="cart-selection-notice" role="status" hidden>Marque ao menos um produto para continuar.</p>
           <div class="cart-summary" id="cart-summary" hidden>
             <div class="cart-total"><span>Subtotal</span><strong id="cart-subtotal"></strong></div>

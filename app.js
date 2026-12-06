@@ -1821,6 +1821,68 @@ window.ZWStorePayments = {
   prepareSubscriptionPayment,
 };
 
+function setupInterfaceAnimations() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const progress = document.createElement("div");
+  progress.className = "page-scroll-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.append(progress);
+
+  const updateProgress = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    progress.style.transform = `scaleX(${Math.min(100, Math.max(0, percent)) / 100})`;
+  };
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+  const revealTargets = document.querySelectorAll(
+    ".section-heading, .how-copy, .steps, .closing-banner, .product-card",
+  );
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-revealed");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -40px" },
+  );
+  revealTargets.forEach((target) => {
+    if (!target.classList.contains("product-card")) {
+      target.classList.add("reveal-on-scroll");
+    } else {
+      target.classList.add("card-reveal");
+    }
+    revealObserver.observe(target);
+  });
+
+  const navLinks = [...document.querySelectorAll(".main-nav a[href^='#']")];
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+  if (sections.length) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        navLinks.forEach((link) => {
+          link.classList.toggle(
+            "is-current",
+            link.getAttribute("href") === `#${visible.target.id}`,
+          );
+        });
+      },
+      { threshold: [0.25, 0.55], rootMargin: "-20% 0px -55%" },
+    );
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
+}
+
 function renderProducts() {
   const searchTerm = searchInput.value.trim().toLocaleLowerCase("pt-BR");
   const isTopSellers = normalizeCategory(activeCategory) === "mais vendidos";
@@ -1890,7 +1952,7 @@ function renderProducts() {
           ? product.purchaseCount
           : null;
         return `
-        <article class="product-card">
+        <article class="product-card" data-product-card="${product.id}">
           <div class="product-image">
             <button class="product-detail-trigger" type="button" data-product-details="${product.id}" aria-label="Ver detalhes de ${product.name}">
               <img src="${getProductImages(product)[0] || ""}" alt="" loading="lazy" />
@@ -1939,6 +2001,26 @@ function renderProducts() {
     ? "Cadastre purchaseCount nos produtos para mostrar os 10 mais vendidos."
     : "Nenhum produto encontrado. Tente outra busca.";
   emptyState.hidden = visibleProducts.length > 0;
+  productGrid.querySelectorAll(".product-card").forEach((card, index) => {
+    card.style.setProperty("--card-delay", `${Math.min(index * 55, 330)}ms`);
+  });
+}
+
+function refreshProductCard(productId) {
+  const product = products.find((item) => item.id === productId);
+  const card = productGrid.querySelector(`[data-product-card="${productId}"]`);
+  const button = card?.querySelector(`[data-add-to-cart="${productId}"]`);
+  if (!product || !button) return;
+
+  const outOfStock = product.stock <= 0;
+  const reachedStockLimit = (cart[productId] || 0) >= product.stock;
+  button.disabled = outOfStock || reachedStockLimit;
+  button.classList.toggle("out-of-stock", outOfStock || reachedStockLimit);
+  button.textContent = outOfStock
+    ? "Esgotado"
+    : reachedStockLimit
+      ? "Estoque no carrinho"
+      : "Adicionar ao carrinho +";
 }
 
 function loadCart() {
@@ -2058,6 +2140,8 @@ function savePurchaseToHistory(order) {
       status: "Aguardando pagamento",
       total: order.total,
       items: order.entries.map(({ product, quantity }) => ({
+        productId: product.id,
+        image: getProductImages(product)[0] || "",
         name: getDisplayProductName(product),
         quantity,
         unitPrice: getDiscountedPrice(product),
@@ -2106,8 +2190,37 @@ function renderPurchaseHistory() {
         : date.toLocaleString("pt-BR");
       const items = purchase.items
         .map(
-          (item) =>
-            `<li>${escapeHtml(item.name)} <span>${item.quantity} × ${formatPrice(item.unitPrice)}</span></li>`,
+          (item) => {
+            const product = findPurchaseProduct(item);
+            const image = typeof item.image === "string" && item.image
+              ? item.image
+              : product
+                ? getProductImages(product)[0] || ""
+                : "";
+            const productName = `<strong class="purchase-item-name">${escapeHtml(item.name)} <span aria-hidden="true">↗</span></strong>`;
+            const productControls = product
+              ? `<div class="purchase-item-actions">
+                  <button type="button" class="purchase-item-buy" data-buy-purchase-product="${product.id}" ${product.stock <= (cart[product.id] || 0) ? "disabled" : ""}>Comprar novamente</button>
+                </div>`
+              : '<span class="purchase-item-unavailable">Produto indisponível</span>';
+            return `<li class="purchase-history-item">
+              ${product
+                ? `<button type="button" class="purchase-item-open" data-view-purchase-product="${product.id}" aria-label="Ver produto ${escapeHtml(item.name)}">
+                    <span class="purchase-item-details">
+                      ${productName}
+                      <span>${item.quantity} × ${formatPrice(item.unitPrice)}</span>
+                    </span>
+                    ${image ? `<img class="purchase-item-thumbnail" src="${escapeHtml(image)}" alt="" aria-hidden="true" loading="lazy" decoding="async" />` : ""}
+                  </button>
+                  ${productControls}`
+                : `<span class="purchase-item-details">
+                    ${productName}
+                    <span>${item.quantity} × ${formatPrice(item.unitPrice)}</span>
+                    ${productControls}
+                  </span>
+                  ${image ? `<img class="purchase-item-thumbnail" src="${escapeHtml(image)}" alt="" aria-hidden="true" loading="lazy" decoding="async" />` : ""}`}
+            </li>`;
+          },
         )
         .join("");
       const paymentAction =
@@ -2127,6 +2240,16 @@ function renderPurchaseHistory() {
         </article>`;
     })
     .join("");
+}
+
+function findPurchaseProduct(item) {
+  if (Number.isSafeInteger(item.productId)) {
+    return products.find((product) => product.id === item.productId) || null;
+  }
+  return products.find(
+    (product) =>
+      getDisplayProductName(product) === item.name || product.name === item.name,
+  ) || null;
 }
 
 function startHistoryPayment(purchaseId) {
@@ -2392,7 +2515,7 @@ function renderCart() {
         const discountPercent = getDiscountPercent(product);
         const discountedPrice = getDiscountedPrice(product);
         return `
-        <article class="cart-item">
+        <article class="cart-item${unselectedCartProductIds.has(String(product.id)) ? " is-unselected" : ""}">
           <label class="cart-select-item">
             <input type="checkbox" data-cart-selection="${product.id}" aria-label="Incluir ${escapeHtml(getDisplayProductName(product))} na compra"${unselectedCartProductIds.has(String(product.id)) ? "" : " checked"} />
           </label>
@@ -2401,9 +2524,9 @@ function renderCart() {
             <h3>${getDisplayProductName(product)}</h3>
             <span>${discountPercent ? `<s>${formatPrice(product.price)}</s> ${formatPrice(discountedPrice)} cada · ${discountPercent}% OFF` : `${formatPrice(product.price)} cada`}</span>
             <div class="quantity-controls" aria-label="Quantidade de ${getDisplayProductName(product)}">
-              <button type="button" data-cart-action="decrease" data-product-id="${product.id}" aria-label="Diminuir quantidade">−</button>
+              <button type="button" data-cart-action="decrease" data-product-id="${product.id}" aria-label="Diminuir quantidade"${quantity === 1 ? ' title="Use Remover para excluir o produto"' : ""}>−</button>
               <span>${quantity}</span>
-              <button type="button" data-cart-action="increase" data-product-id="${product.id}" aria-label="Aumentar quantidade">+</button>
+              <button type="button" data-cart-action="increase" data-product-id="${product.id}" aria-label="Aumentar quantidade"${quantity >= product.stock ? " disabled" : ""}>+</button>
               <button class="remove-item" type="button" data-cart-action="remove" data-product-id="${product.id}">Remover</button>
             </div>
           </div>
@@ -2458,12 +2581,16 @@ function closePurchaseHistory() {
 function closeCart() {
   cartBackdrop.hidden = true;
   if (cartBeforeDirectPurchase !== null) {
+    const changedProductIds = new Set([
+      ...Object.keys(cart),
+      ...Object.keys(cartBeforeDirectPurchase.cart),
+    ]);
     cart = cartBeforeDirectPurchase.cart;
     unselectedCartProductIds =
       cartBeforeDirectPurchase.unselectedProductIds;
     cartBeforeDirectPurchase = null;
     renderCart();
-    renderProducts();
+    changedProductIds.forEach((id) => refreshProductCard(Number(id)));
   }
   document.querySelector("#cart-open").focus();
 }
@@ -2758,7 +2885,7 @@ function buyProductDirectly(productId) {
   cart = { [product.id]: 1 };
   unselectedCartProductIds = new Set();
   renderCart();
-  renderProducts();
+  refreshProductCard(product.id);
   openCart();
   startPixPayment();
 }
@@ -3085,7 +3212,7 @@ productGrid.addEventListener("click", (event) => {
   cart[productId] = (cart[productId] || 0) + 1;
   if (cartBeforeDirectPurchase === null) saveCart();
   renderCart();
-  renderProducts();
+  refreshProductCard(productId);
   showCartAddedAnimation(productId);
 });
 
@@ -3124,7 +3251,7 @@ productDetailDialog.addEventListener("click", (event) => {
     cart[productId] = (cart[productId] || 0) + 1;
     if (cartBeforeDirectPurchase === null) saveCart();
     renderCart();
-    renderProducts();
+    refreshProductCard(productId);
     showCartAddedAnimation(productId, productDetailAddButton);
     const reachedStockLimit = cart[productId] >= product.stock;
     productDetailAddButton.disabled = reachedStockLimit;
@@ -3175,7 +3302,7 @@ cartItems.addEventListener("click", (event) => {
   }
   if (cartBeforeDirectPurchase === null) saveCart();
   renderCart();
-  renderProducts();
+  refreshProductCard(Number(productId));
 });
 
 cartItems.addEventListener("change", (event) => {
@@ -3195,9 +3322,42 @@ cartItems.addEventListener("change", (event) => {
 searchInput.addEventListener("input", renderProducts);
 document.querySelector("#cart-open").addEventListener("click", openCart);
 document.querySelector("#cart-close").addEventListener("click", closeCart);
+document.querySelector("#cart-empty-action")?.addEventListener("click", () => {
+  closeCart();
+  document.querySelector(IS_GAMES_STORE ? "#produtos" : "#produtos")?.scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
+});
 document.querySelector("#purchases-open").addEventListener("click", openPurchaseHistory);
 document.querySelector("#purchases-close").addEventListener("click", closePurchaseHistory);
 purchaseHistory.addEventListener("click", (event) => {
+  const viewButton = event.target.closest("[data-view-purchase-product]");
+  if (viewButton) {
+    const productId = Number(viewButton.dataset.viewPurchaseProduct);
+    openProductDetails(productId, viewButton, productId);
+    return;
+  }
+  const buyButton = event.target.closest("[data-buy-purchase-product]");
+  if (buyButton) {
+    const productId = Number(buyButton.dataset.buyPurchaseProduct);
+    const product = products.find((item) => item.id === productId);
+    if (!product || product.stock <= 0) return;
+    if (product.stock <= (cart[productId] || 0)) {
+      setupNotice.textContent = "Você já adicionou ao carrinho todo o estoque disponível deste produto.";
+      setupNotice.hidden = false;
+      return;
+    }
+    cart[productId] = (cart[productId] || 0) + 1;
+    unselectedCartProductIds.delete(String(productId));
+    saveCart();
+    renderCart();
+    refreshProductCard(productId);
+    showCartAddedAnimation(productId);
+    closePurchaseHistory();
+    openCart();
+    return;
+  }
   const button = event.target.closest("[data-pay-purchase]");
   if (button) startHistoryPayment(button.dataset.payPurchase);
 });
@@ -3339,6 +3499,7 @@ restoreCustomerDetails();
 restoreGameCustomerDetails();
 renderProducts();
 renderCart();
+setupInterfaceAnimations();
 productGrid.addEventListener("pointermove", (event) => {
   const card = event.target.closest(".product-card");
   if (!card) return;
